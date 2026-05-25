@@ -8,7 +8,7 @@ const Download = () => {
         setPurchasedBooks(storedBooks);
     }, []);
 
-    // 🔽 Function to force download the PDF
+   
     const handleDownload = (link, name) => {
         fetch(link)
             .then(response => response.blob())
@@ -16,7 +16,7 @@ const Download = () => {
                 const url = window.URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = `Book-${name}.pdf`; // Set a default filename
+                a.download = `Book-${name}.pdf`; 
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -32,7 +32,7 @@ const Download = () => {
                 purchasedBooks.map((book, index) => (
                     <div key={index} style={styles.book}>
                         <p>{book.name}</p>
-                        {/* 🔽 Update button to use handleDownload */}
+                        
                         <button 
                             style={styles.button} 
                             onClick={() => handleDownload(book.downloadLink, book.name)}
